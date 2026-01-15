@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ShieldCheck, RefreshCw, Gift, Wrench } from "lucide-react";
+import { FamilyDropdown } from "./FamilyDropdown";
 
 // Updated navItems with specific icons
 const navItems = [
@@ -93,10 +94,12 @@ export function Header() {
                     ))}
                 </nav>
 
-                {/* Right: Hamburger or Placeholder */}
+                {/* Right: Family Dropdown & Mobile Toggle */}
                 <div className="flex items-center gap-4 justify-end min-w-[44px]">
-                    {/* Desktop Placeholder */}
-                    <div className="hidden md:block min-w-[100px]" />
+                    {/* Desktop Family Dropdown */}
+                    <div className="hidden md:block">
+                        <FamilyDropdown variant="header" />
+                    </div>
 
                     {/* Mobile Hamburger Button */}
                     <button
@@ -131,7 +134,7 @@ export function Header() {
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
                             transition={{ duration: 0.2, ease: "easeInOut" }}
-                            className="absolute top-[64px] left-0 w-full bg-background border-b border-border/40 overflow-hidden shadow-lg md:hidden z-50"
+                            className="absolute top-[64px] left-0 w-full bg-background border-b border-border/40 overflow-hidden shadow-lg md:hidden z-50 max-h-[calc(100vh-64px)] overflow-y-auto"
                         >
                             <nav className="flex flex-col p-4 bg-background">
                                 {navItems.map((item) => {
@@ -152,6 +155,11 @@ export function Header() {
                                         </Link>
                                     );
                                 })}
+
+                                {/* Mobile Family Dropdown */}
+                                <div className="mt-2">
+                                    <FamilyDropdown variant="mobileMenu" />
+                                </div>
                             </nav>
                         </motion.div>
                     </>
